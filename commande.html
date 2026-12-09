@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commander (COD) &amp; Suivi | Soussara®</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bioHeader"></div>
+  <main id="checkoutRoot">
+    <section class="bio-subhero no-print">
+      <div class="container">
+        <h1 class="font-serif display-5 fw-bold mb-2" data-i18n="cod_title"></h1>
+        <p class="opacity-75 mb-0" data-i18n="cod_sub"></p>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <div class="luxury-card p-4 p-md-5 no-print">
+              <h4 class="font-serif fw-bold mb-3" data-i18n="cod_title"></h4>
+              <form id="codCheckoutForm" class="row g-3">
+                <div class="col-md-6"><label class="form-label small fw-bold">Nom complet / الاسم الكامل *</label><input type="text" id="codName" class="form-control" required /></div>
+                <div class="col-md-6"><label class="form-label small fw-bold">Téléphone / WhatsApp *</label><input type="tel" id="codPhone" class="form-control" placeholder="+212 6 XX XX XX XX" required /></div>
+                <div class="col-md-6"><label class="form-label small fw-bold">Ville / المدينة *</label><select id="codCity" class="form-select"><option value="Casablanca">Casablanca (20 DH)</option><option value="Rabat - Salé">Rabat - Salé (25 DH)</option><option value="Marrakech">Marrakech (30 DH)</option><option value="Tanger - Tétouan">Tanger - Tétouan (35 DH)</option><option value="Fès - Meknès">Fès - Meknès (35 DH)</option><option value="Agadir - Souss">Agadir - Souss (35 DH)</option><option value="Autre ville au Maroc">Autre ville au Maroc (40 DH)</option></select></div>
+                <div class="col-md-6"><label class="form-label small fw-bold">Adresse / العنوان *</label><input type="text" id="codAddress" class="form-control" required /></div>
+                <div class="col-12 pt-2"><button type="submit" class="btn btn-forest btn-lg w-100 py-3" data-i18n="cod_btn"></button></div>
+              </form>
+            </div>
+
+            <div id="invoiceCard" class="luxury-card p-4 mt-4 d-none border-success">
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h5 class="fw-bold text-forest mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i>Reçu de Commande — Soussara®</h5>
+                <button type="button" class="btn btn-outline-forest btn-sm no-print" onclick="window.print()">Imprimer / PDF</button>
+              </div>
+              <div class="small d-grid gap-2">
+                <div><strong>N° Commande :</strong> <code id="invId"></code></div>
+                <div><strong>Client :</strong> <span id="invClient"></span></div>
+                <div><strong>Livraison :</strong> <span id="invCity"></span></div>
+                <div><strong>Total COD :</strong> <strong id="invTotal" class="text-amber"></strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 no-print">
+            <div class="luxury-card p-4 mb-4">
+              <h5 class="font-serif fw-bold mb-3" data-i18n="cart_title"></h5>
+              <div id="coCartLines" class="mb-3"></div>
+              <div class="input-group input-group-sm mb-3">
+                <input type="text" id="promoInput" class="form-control" placeholder="Code promo : SOUSS10 (-10%)" />
+                <button type="button" id="applyPromoBtn" class="btn btn-amber">Appliquer</button>
+              </div>
+              <div class="d-grid gap-1 small border-top pt-3">
+                <div class="d-flex justify-content-between"><span data-i18n="cart_subtotal"></span><span id="coSubtotal">0 DH</span></div>
+                <div class="d-flex justify-content-between text-success"><span>Réduction</span><span id="coDiscount">-0 DH</span></div>
+                <div class="d-flex justify-content-between"><span>Livraison (Gratuit ≥ 350 DH)</span><span id="coShipping">0 DH</span></div>
+                <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-2 mt-1"><span>Total COD</span><span id="coTotal" class="text-amber">0 DH</span></div>
+              </div>
+            </div>
+
+            <div id="track-box" class="luxury-card p-4">
+              <h5 class="font-serif fw-bold mb-3" data-i18n="track_title"></h5>
+              <div id="ordersHistoryList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="bioFooter"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

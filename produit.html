@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche Produit | Soussara®</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bioHeader"></div>
+
+  <main id="pdpRoot">
+    <section class="py-4 border-bottom bg-cream-alt">
+      <div class="container xsmall fw-semibold text-muted-bio">
+        <a href="index.html" class="text-decoration-none text-forest" data-i18n="nav_home"></a> /
+        <a href="boutique.html" class="text-decoration-none text-forest" data-i18n="nav_shop"></a> /
+        <span id="pdpBreadName" class="text-amber">-</span>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="container">
+        <div class="row g-5">
+          <!-- 6-IMAGE GALLERY -->
+          <div class="col-lg-6">
+            <div id="pdpMainStage" class="pdp-main-stage shadow-sm"></div>
+            <div id="pdpThumbs" class="pdp-thumbs"></div>
+          </div>
+
+          <!-- PRODUCT DETAILS & BUY CONTROLS -->
+          <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span id="pdpCat" class="xsmall text-amber fw-bold text-uppercase">-</span>
+              <span id="pdpBadge" class="badge bg-success-subtle text-success">Bio</span>
+            </div>
+            <h1 id="pdpTitle" class="font-serif display-5 fw-bold mb-2">-</h1>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span id="pdpRating" class="small fw-bold text-warning">★ 4.9</span>
+              <span class="badge bg-light text-dark border">En stock • Expédition 24h</span>
+            </div>
+
+            <div id="pdpPrice" class="display-6 fw-bold text-forest mb-3">-</div>
+            <p id="pdpDesc" class="text-muted-bio mb-3"></p>
+            <div id="pdpBenefits" class="p-3 rounded-3 bg-cream-alt small fw-semibold mb-4"></div>
+
+            <!-- SIZES & QTY -->
+            <div class="mb-3">
+              <div class="xsmall fw-bold text-uppercase mb-2">Contenance / Format</div>
+              <div id="pdpSizes" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+              <div class="d-inline-flex align-items-center border rounded-pill px-2 py-1 bg-white">
+                <button type="button" id="pdpQtyMinus" class="btn btn-sm border-0 fw-bold">-</button>
+                <span id="pdpQtyVal" class="px-3 fw-bold">1</span>
+                <button type="button" id="pdpQtyPlus" class="btn btn-sm border-0 fw-bold">+</button>
+              </div>
+              <button type="button" id="pdpAddBtn" class="btn btn-forest btn-lg px-4 flex-grow-1" data-i18n="add_cart"></button>
+              <button type="button" id="pdpBuyNowBtn" class="btn btn-amber btn-lg px-4" data-i18n="pdp_buy_now"></button>
+            </div>
+
+            <!-- TRUST BADGES -->
+            <div class="row g-2 text-center xsmall fw-semibold mb-4">
+              <div class="col-4"><div class="p-2 border rounded-3 bg-white"><i class="bi bi-droplet-half text-amber d-block fs-5"></i>100% Pression froide</div></div>
+              <div class="col-4"><div class="p-2 border rounded-3 bg-white"><i class="bi bi-cash-stack text-amber d-block fs-5"></i>Paiement COD</div></div>
+              <div class="col-4"><div class="p-2 border rounded-3 bg-white"><i class="bi bi-truck text-amber d-block fs-5"></i>Gratuit ≥ 350 DH</div></div>
+            </div>
+
+            <!-- DETAILS ACCORDION -->
+            <div class="accordion" id="pdpAccordion">
+              <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+                <h2 class="accordion-header"><button class="accordion-button fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#accRitual">Rituel d'Application / طريقة الاستعمال</button></h2>
+                <div id="accRitual" class="accordion-collapse collapse show" data-bs-parent="#pdpAccordion"><div class="accordion-body small text-muted-bio" id="pdpRitual"></div></div>
+              </div>
+              <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+                <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold small" type="button" data-bs-toggle="collapse" data-bs-target="#accInci">Ingrédients INCI &amp; Origine</button></h2>
+                <div id="accInci" class="accordion-collapse collapse" data-bs-parent="#pdpAccordion"><div class="accordion-body small text-muted-bio" id="pdpInci"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER REVIEWS SECTION -->
+        <div class="row g-4 mt-5 pt-4 border-top">
+          <div class="col-lg-7">
+            <h4 class="font-serif fw-bold mb-3">Avis Clients Vérifiés / آراء الزبائن</h4>
+            <div id="pdpReviewsList"></div>
+          </div>
+          <div class="col-lg-5">
+            <div class="luxury-card p-4">
+              <h6 class="fw-bold mb-3">Laisser votre avis / أضف تقييمك</h6>
+              <form id="pdpReviewForm" class="d-grid gap-2">
+                <input type="text" id="revUser" class="form-control form-control-sm" placeholder="Votre nom &amp; ville" required />
+                <select id="revStars" class="form-select form-select-sm">
+                  <option value="5">★★★★★ (5/5)</option>
+                  <option value="4">★★★★☆ (4/5)</option>
+                </select>
+                <textarea id="revText" rows="2" class="form-control form-control-sm" placeholder="Votre expérience..." required></textarea>
+                <button type="submit" class="btn btn-forest btn-sm">Publier l'avis</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENTLY VIEWED -->
+        <div id="pdpRecentWrap" class="mt-5 pt-4 border-top d-none">
+          <h3 class="font-serif fw-bold mb-4" data-i18n="pdp_recent_title"></h3>
+          <div class="row g-4" id="pdpRecentGrid"></div>
+        </div>
+
+        <!-- OTHER PRODUCTS AT BOTTOM -->
+        <div class="mt-5 pt-4 border-top">
+          <div class="d-flex justify-content-between align-items-end mb-4">
+            <h3 class="font-serif fw-bold mb-0" data-i18n="pdp_other_title"></h3>
+            <a href="boutique.html" class="btn btn-outline-forest btn-sm px-3" data-i18n="sec_ess_btn"></a>
+          </div>
+          <div class="row g-4" id="pdpOtherProducts"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY BOTTOM BUY BAR -->
+  <div id="pdpStickyBar" class="sticky-buy-bar no-print">
+    <div class="container d-flex justify-content-between align-items-center gap-3">
+      <div>
+        <div id="stickyTitle" class="fw-bold small"></div>
+        <div id="stickyPrice" class="xsmall fw-bold text-amber"></div>
+      </div>
+      <button type="button" id="stickyAddBtn" class="btn btn-forest btn-sm px-4 py-2" data-i18n="add_cart"></button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ZOOM MODAL -->
+  <div class="modal fade" id="pdpLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-transparent border-0">
+        <div class="text-end mb-2"><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <img id="pdpLightboxImg" src="" alt="Zoom" class="w-100 rounded-4 shadow-lg" style="max-height:85vh;object-fit:contain;" />
+      </div>
+    </div>
+  </div>
+
+  <div id="bioFooter"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
