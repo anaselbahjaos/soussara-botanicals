@@ -84,7 +84,7 @@
             <div class="col-lg-3">
               <h6 class="text-white fw-bold mb-3 small text-uppercase">Service Client</h6>
               <ul class="list-unstyled small d-grid gap-2 opacity-75">
-                <li><i class="bi bi-whatsapp text-amber me-2"></i>+212 6 36 40 98 70</li>
+                <li><i class="bi bi-whatsapp text-amber me-2"></i>+212 6 22 22 22 22</li>
                 <li><i class="bi bi-envelope text-amber me-2"></i>bonjour@soussara.ma</li>
                 <li><i class="bi bi-truck text-amber me-2"></i>Casablanca • Marrakech • Tout le Maroc</li>
               </ul>
